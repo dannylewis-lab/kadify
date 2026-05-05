@@ -761,22 +761,344 @@ img { max-width: 100%; height: auto; display: block; }
 @keyframes kd-blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
 /* ============================================================
-   RESPONSIVE ADDITIONS
+   OFF-CANVAS MOBILE NAV
+   Works WITH the template's JS (adds/removes .vl-offcanvas-open)
+   We keep right-side slide but fix width, padding, z-index, overlay.
+============================================================ */
+
+/* Resize & re-style — keep template's translateX transition */
+.vl-offcanvas {
+  width: min(320px, 90vw) !important;
+  padding: 0 !important;
+  z-index: 100001 !important;
+  background: #fff !important;
+  box-shadow: -6px 0 40px rgba(0,0,0,.22) !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+}
+
+.vl-offcanvas-wrapper {
+  padding: 24px 20px 32px !important;
+  min-height: 100%;
+}
+
+.vl-offcanvas-header {
+  margin-bottom: 20px !important;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0,0,0,.07);
+}
+
+/* Overlay — ensure it sits just below the panel */
+.vl-offcanvas-overlay {
+  z-index: 100000 !important;
+  background: rgba(10,14,26,.58) !important;
+}
+
+/* Hamburger icon */
+.vl-offcanvas-toggle {
+  background: none !important;
+  border: none !important;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 22px;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+#vl-header-sticky.kd-scrolled .vl-offcanvas-toggle { color: var(--kd-dark) !important; }
+
+/* Close button */
+.vl-offcanvas-close-toggle {
+  background: rgba(11,92,255,.08) !important;
+  border: none !important;
+  cursor: pointer;
+  width: 34px !important; height: 34px !important;
+  border-radius: 50% !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  font-size: 15px !important;
+  color: var(--kd-dark) !important;
+  transition: background .3s ease, color .3s ease !important;
+}
+.vl-offcanvas-close-toggle:hover { background: var(--kd-blue) !important; color: #fff !important; }
+
+/* Cloned nav items (main.js appends .vl-mobile-menu-active > ul here) */
+.vl-offcanvas-menu nav ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.vl-offcanvas-menu nav ul > li {
+  border-bottom: 1px solid rgba(0,0,0,.065) !important;
+}
+.vl-offcanvas-menu nav ul > li:last-child { border-bottom: none !important; }
+.vl-offcanvas-menu nav ul > li > a {
+  display: block !important;
+  padding: 13px 2px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--kd-dark) !important;
+  text-decoration: none !important;
+  transition: color .22s ease, padding-left .22s ease !important;
+}
+.vl-offcanvas-menu nav ul > li > a:hover { color: var(--kd-blue) !important; padding-left: 8px !important; }
+
+/* Contact info block inside off-canvas */
+.vl-offcanvas-info {
+  margin-top: 20px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid rgba(0,0,0,.07) !important;
+}
+.vl-offcanvas-info h4 {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-bottom: 14px !important;
+}
+.single-contact {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 10px !important;
+}
+.single-contact .icon img { width: 18px !important; height: 18px !important; object-fit: contain !important; }
+.single-contact .text a,
+.single-contact .text span {
+  font-size: 14px !important;
+  color: var(--kd-gray) !important;
+  margin-left: 0 !important;
+  padding: 0 !important;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   HEADER — mobile fixes
+============================================================ */
+/* Keep header visible & solid on small screens from the start */
+@media (max-width:991px) {
+  #vl-header-sticky {
+    background: rgba(10,14,26,.95) !important;
+    backdrop-filter: blur(16px);
+  }
+  .vl-offcanvas-toggle { color: #fff !important; }
+}
+
+/* ============================================================
+   GLOBAL — prevent horizontal scroll on all screens
+============================================================ */
+html, body { overflow-x: hidden; max-width: 100vw; }
+.container { padding-left: clamp(16px,4vw,24px); padding-right: clamp(16px,4vw,24px); }
+
+/* ============================================================
+   HERO — mobile
+============================================================ */
+@media (max-width:767px) {
+  .hero2 {
+    min-height: 100svh !important;
+    display: flex; align-items: center;
+  }
+  .hero2 .container { padding-top: 80px; padding-bottom: 40px; }
+  .hero2 .heading { padding-top: 0 !important; padding-bottom: 24px !important; }
+  .hero2 h1 { font-size: clamp(28px,8vw,40px) !important; line-height: 1.2 !important; }
+  .hero2 p  { font-size: 15px !important; margin-top: 12px !important; }
+  .hero2 .col-lg-6:last-child {
+    padding-bottom: 32px;
+  }
+  /* Hero card — fixed square, fits phone screens */
+  #kd-hero-slider,
+  [style*="max-width:480px"][style*="height:480px"] {
+    max-width: min(300px, 84vw) !important;
+    height: min(300px, 84vw) !important;
+    margin: 0 auto !important;
+  }
+  /* CTA buttons stack nicely */
+  .hero2 [style*="display:flex"][style*="gap:14px"] {
+    flex-direction: column !important;
+    align-items: flex-start;
+    gap: 10px !important;
+  }
+  .hero2 a[style*="border-radius:99px"] {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+@media (max-width:480px) {
+  .hero2 h1 { font-size: clamp(26px,9vw,36px) !important; }
+  [style*="max-width:480px"][style*="height:480px"] {
+    max-width: min(260px, 80vw) !important;
+    height: min(260px, 80vw) !important;
+  }
+}
+
+/* ============================================================
+   STATS — mobile: 2×2 grid
+============================================================ */
+@media (max-width:575px) {
+  .kd-stats .row,
+  .kd-stats .container .row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  .kd-stat { padding: 20px 12px; }
+  .kd-stat:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,.10); }
+  .kd-stat:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.10); }
+}
+
+/* ============================================================
+   PROCESS — mobile: 1 column on very small screens
 ============================================================ */
 @media (max-width:991px) {
-  .kd-process-track {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .kd-process-track { grid-template-columns: repeat(2, 1fr); }
   .kd-process-track::before { display: none; }
-  .kd-testi-track { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width:767px) {
-  .kd-process-track { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .kd-testi-track   { grid-template-columns: 1fr; }
-  #kd-wa-btn { width: 52px; height: 52px; font-size: 22px; bottom: 20px; right: 20px; }
-  .kd-faq-q h6 { font-size: 14px; }
 }
 @media (max-width:575px) {
   .kd-process-track { grid-template-columns: 1fr 1fr; gap: 12px; }
   .kd-step-num { width: 48px; height: 48px; font-size: 18px; }
+  .kd-step h5  { font-size: 13px; }
+  .kd-step p   { font-size: 12px; }
+}
+@media (max-width:375px) {
+  .kd-process-track { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   TESTIMONIALS — stack on mobile
+============================================================ */
+@media (max-width:991px) { .kd-testi-track { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width:767px) { .kd-testi-track { grid-template-columns: 1fr; } }
+
+/* ============================================================
+   DUAL IMAGE — stack on mobile
+============================================================ */
+@media (max-width:575px) {
+  .kd-dual-img { padding-bottom: 0; }
+  .kd-dual-img-accent { display: none; }
+  .kd-dual-img-main { width: 100%; }
+}
+
+/* ============================================================
+   SERVICE CARDS — full width below 480px
+============================================================ */
+@media (max-width:480px) {
+  .kd-svc-card, .kd-exp-card {
+    padding: 18px 16px 14px;
+  }
+  .kd-svc-card h4 { font-size: 15px; }
+  .kd-svc-card p, .kd-exp-card p { font-size: 13px; }
+  .kd-svc-num { font-size: 34px; }
+}
+
+/* ============================================================
+   GALLERY — 2 columns minimum
+============================================================ */
+@media (max-width:767px) {
+  .kd-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+@media (max-width:400px) {
+  .kd-gallery { gap: 6px; }
+}
+
+/* ============================================================
+   FAQ — mobile padding
+============================================================ */
+@media (max-width:575px) {
+  .kd-faq-q { padding: 14px 16px; }
+  .kd-faq-item.kd-open .kd-faq-a { padding: 0 16px 14px; }
+  .kd-faq-q h6 { font-size: 13px; }
+}
+
+/* ============================================================
+   CONTACT — panels stack, form full width
+============================================================ */
+@media (max-width:767px) {
+  .mhe-panel { padding: 20px 16px !important; }
+  .mhe-panel h4 { font-size: 17px !important; }
+  .mhe-line { gap: 10px !important; }
+  .mhe-card { margin-bottom: 4px; }
+}
+
+/* ============================================================
+   ABOUT — vision section image overlap, mobile fix
+============================================================ */
+@media (max-width:767px) {
+  .about-page-advicx .col-lg-6:last-child { margin-top: 24px; }
+}
+
+/* ============================================================
+   PAGE HERO — mobile padding
+============================================================ */
+@media (max-width:767px) {
+  .kd-page-hero { padding: 100px 0 36px; }
+  .kd-page-hero h1 { font-size: clamp(22px,7vw,34px); }
+}
+
+/* ============================================================
+   FOOTER — mobile
+============================================================ */
+@media (max-width:767px) {
+  footer[style*="padding:70px"] {
+    padding: 48px 0 32px !important;
+  }
+  .vl-footer-widget { margin-bottom: 28px !important; }
+}
+
+/* ============================================================
+   FLOATING WHATSAPP — keep above bottom nav on iOS
+============================================================ */
+@media (max-width:767px) {
+  #kd-wa-btn {
+    bottom: max(20px, env(safe-area-inset-bottom, 20px));
+    right: 16px;
+    width: 50px; height: 50px; font-size: 20px;
+  }
+  #kd-wa-btn .kd-wa-label { display: none; }
+}
+
+/* ============================================================
+   SECTION SPACING — tighter on small screens
+============================================================ */
+@media (max-width:767px) {
+  .sp { padding-top: 52px !important; padding-bottom: 52px !important; }
+}
+@media (max-width:575px) {
+  .sp { padding-top: 44px !important; padding-bottom: 44px !important; }
+  .mb-50 { margin-bottom: 32px !important; }
+}
+
+/* ============================================================
+   TEMPLATE UTILITY OVERRIDES — prevent overflow on mobile
+============================================================ */
+@media (max-width:991px) {
+  .ml-80 { margin-left: 0 !important; }
+  .md\:ml-0 { margin-left: 0 !important; }
+  .sm\:ml-0 { margin-left: 0 !important; }
+  .md\:mt-30, .sm\:mt-30 { margin-top: 28px !important; }
+  /* About section images — don't overflow */
+  .images-all { overflow: visible !important; }
+  .images-all .image { max-width: 100%; }
+}
+
+/* ============================================================
+   CTA SECTION — mobile
+============================================================ */
+@media (max-width:767px) {
+  .cta3 { padding: 52px 0 !important; }
+  .cta3 .buttons { gap: 12px !important; }
+  .cta3 .buttons a { width: 100%; text-align: center; justify-content: center; }
+}
+
+/* ============================================================
+   BRAND SLIDER — mobile
+============================================================ */
+@media (max-width:575px) {
+  .brand-logo { width: 72px; height: 40px; }
+  .brand-track { gap: 16px; }
+}
+
+/* ============================================================
+   BACK-TO-TOP — don't conflict with WhatsApp btn on mobile
+============================================================ */
+@media (max-width:767px) {
+  .progress-wrap { right: 16px !important; bottom: max(80px, calc(env(safe-area-inset-bottom, 0px) + 80px)) !important; }
 }

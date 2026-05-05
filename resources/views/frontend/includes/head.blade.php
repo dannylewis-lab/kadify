@@ -111,7 +111,7 @@
 <!--===== MOBILE OFF-CANVAS ======-->
 <div class="vl-offcanvas vl-header-area3">
   <div class="vl-offcanvas-wrapper">
-    <div class="vl-offcanvas-header d-flex justify-content-between align-items-center mb-90">
+    <div class="vl-offcanvas-header d-flex justify-content-between align-items-center mb-30">
       <div class="vl-offcanvas-logo">
         <a href="/"><img src="assets/img/logo/1.svg" alt="Kadify" style="height:50px;width:auto;"></a>
       </div>
@@ -121,15 +121,8 @@
     </div>
 
     <div class="vl-offcanvas-menu d-lg-none mb-40">
-      <nav>
-        <ul style="list-style:none;padding:0;margin:0;">
-          <li style="border-bottom:1px solid rgba(0,0,0,.07);"><a href="/" style="display:block;padding:12px 0;font-size:17px;font-weight:600;color:#0a0e1a;text-decoration:none;">Home</a></li>
-          <li style="border-bottom:1px solid rgba(0,0,0,.07);"><a href="/about" style="display:block;padding:12px 0;font-size:17px;font-weight:600;color:#0a0e1a;text-decoration:none;">About</a></li>
-          <li style="border-bottom:1px solid rgba(0,0,0,.07);"><a href="/service" style="display:block;padding:12px 0;font-size:17px;font-weight:600;color:#0a0e1a;text-decoration:none;">Our Services</a></li>
-          <li style="border-bottom:1px solid rgba(0,0,0,.07);"><a href="/project" style="display:block;padding:12px 0;font-size:17px;font-weight:600;color:#0a0e1a;text-decoration:none;">Projects</a></li>
-          <li><a href="/contact" style="display:block;padding:12px 0;font-size:17px;font-weight:600;color:#0b5cff;text-decoration:none;">Contact Us</a></li>
-        </ul>
-      </nav>
+      {{-- nav is intentionally empty — main.js clones the desktop nav into it --}}
+      <nav></nav>
     </div>
 
     <div class="vl-offcanvas-info">
